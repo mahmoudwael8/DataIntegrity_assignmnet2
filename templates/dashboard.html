@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+
+<h1>
+    Welcome 
+    {% if user.role == "admin" %} Admin 👑
+    {% elif user.role == "manager" %} Manager 📊
+    {% else %} User 👤 {% endif %}
+</h1>
+
+<p>Email: {{ user.email }}</p>
+
+<hr>
+
+<!-- 🟢 ADMIN BUTTON -->
+{% if user.role == "admin" %}
+    <button onclick="openAdmin()">Admin Panel 👑</button>
+{% endif %}
+
+<!-- 🟢 MANAGER BUTTON -->
+{% if user.role == "manager" %}
+    <button onclick="openManager()">Manager Panel 📊</button>
+{% endif %}
+
+<form action="/logout" onsubmit="localStorage.removeItem('token')">
+    <button type="submit">Logout</button>
+</form>
+
+<script>
+    // 🟢 Save token from Flask after login
+    const tokenFromFlask = "{{ token }}";
+
+    if (tokenFromFlask && tokenFromFlask !== "None" && tokenFromFlask !== "") {
+        localStorage.setItem("token", tokenFromFlask);
+    }
+
+    // =========================
+    // 🔥 ADMIN FUNCTION
+    // =========================
+    function openAdmin() {
+        const token = localStorage.getItem("token");
+
+        fetch("/admin", {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Access Denied or Token Missing");
+            return res.text();
+        })
+        .then(data => {
+            history.pushState({}, "", "/admin");
+            document.open();
+            document.write(data);
+            document.close();
+        })
+        .catch(err => alert(err.message));
+    }
+
+    // =========================
+    // 🔥 MANAGER FUNCTION
+    // =========================
+    function openManager() {
+        const token = localStorage.getItem("token");
+
+        fetch("/manager", {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Access Denied or Token Missing");
+            return res.text();
+        })
+        .then(data => {
+            history.pushState({}, "", "/manager");
+            document.open();
+            document.write(data);
+            document.close();
+        })
+        .catch(err => alert(err.message));
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<h2>Manager Panel 📊</h2>
+
+<button onclick="loadUsers()">View Users 👤</button>
+
+<hr>
+
+<div id="content"></div>
+
+<br>
+
+<button onclick="goBack()">Back</button>
+
+<script>
+
+function getToken() {
+    return localStorage.getItem("token");
+}
+
+// 🔥 Load Users Only
+function loadUsers() {
+    fetch("/manager?type=users", {
+        headers: {
+            "Authorization": "Bearer " + getToken()
+        }
+    })
+    .then(res => res.json())
+    .then(data => renderTable(data, "Users"))
+    .catch(err => {
+        console.error(err);
+        alert("Error loading users");
+    });
+}
+
+// 🟢 Render Table
+function renderTable(data, title) {
+
+    let html = `<h3>${title} List</h3>`;
+
+    html += `
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+    `;
+
+    data.forEach(row => {
+        html += `
+        <tr>
+            <td>${row[0]}</td>
+            <td>${row[1]}</td>
+            <td>${row[2]}</td>
+        </tr>
+        `;
+    });
+
+    html += `</table>`;
+
+    document.getElementById("content").innerHTML = html;
+}
+
+// 🔙 Back
+function goBack() {
+    window.location.href = "/dashboard";
+}
+
+</script>

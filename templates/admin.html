@@ -1,0 +1,74 @@
+<h2>Admin Panel 👑</h2>
+
+<button onclick="loadManagers()">View Managers 📊</button>
+<button onclick="loadUsers()">View Users 👤</button>
+
+<hr>
+
+<div id="content"></div>
+
+<br>
+
+<button onclick="goBack()">Back</button>
+
+<script>
+function getToken() {
+    return localStorage.getItem("token");
+}
+
+// 🔥 Users
+function loadUsers() {
+    fetch("/admin?type=users", {
+        headers: {
+            "Authorization": "Bearer " + getToken()
+        }
+    })
+    .then(res => res.json())
+    .then(data => renderTable(data, "Users"));
+}
+
+// 🔥 Managers
+function loadManagers() {
+    fetch("/admin?type=managers", {
+        headers: {
+            "Authorization": "Bearer " + getToken()
+        }
+    })
+    .then(res => res.json())
+    .then(data => renderTable(data, "Managers"));
+}
+
+// 🟢 render table
+function renderTable(data, title) {
+
+    let html = `<h3>${title} List</h3>`;
+
+    html += `
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+    `;
+
+    data.forEach(row => {
+        html += `
+        <tr>
+            <td>${row[0]}</td>
+            <td>${row[1]}</td>
+            <td>${row[2]}</td>
+        </tr>
+        `;
+    });
+
+    html += `</table>`;
+
+    document.getElementById("content").innerHTML = html;
+}
+
+// 🔙 back
+function goBack() {
+    window.location.href = "/dashboard";
+}
+</script>
