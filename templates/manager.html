@@ -1,1 +1,144 @@
-<h1>Protected Page</h1>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manager Panel</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            /* 🌈 نفس الخلفية */
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .box {
+            width: 650px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .users {
+            background: #007bff;
+            color: white;
+        }
+
+        .back {
+            background: #dc3545;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #f1f1f1;
+        }
+
+        #content {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Manager Panel 📊</h2>
+
+    <button class="users" onclick="loadUsers()">View Users 👤</button>
+
+    <hr>
+
+    <div id="content"></div>
+
+    <br>
+
+    <button class="back" onclick="goBack()">Back</button>
+
+</div>
+
+<script>
+
+function getToken() {
+    return localStorage.getItem("token");
+}
+
+// 🔥 Load Users
+function loadUsers() {
+    fetch("/manager?type=users", {
+        headers: {
+            "Authorization": "Bearer " + getToken()
+        }
+    })
+    .then(res => {
+        if (!res.ok) throw new Error("Access Denied");
+        return res.json();
+    })
+    .then(data => renderTable(data, "Users"))
+    .catch(err => alert(err.message));
+}
+
+// 🟢 Render Table
+function renderTable(data, title) {
+
+    let html = `<h3>${title} List</h3>`;
+
+    html += `
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+    `;
+
+    data.forEach(row => {
+        html += `
+        <tr>
+            <td>${row[0]}</td>
+            <td>${row[1]}</td>
+            <td>${row[2]}</td>
+        </tr>
+        `;
+    });
+
+    html += `</table>`;
+
+    document.getElementById("content").innerHTML = html;
+}
+
+// 🔙 Back
+function goBack() {
+    window.location.href = "/dashboard";
+}
+
+</script>
+
+</body>
+</html>

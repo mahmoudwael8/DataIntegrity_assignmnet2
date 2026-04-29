@@ -1,9 +1,78 @@
-<h2>Setup 2FA</h2>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Setup 2FA</title>
 
-<p>Scan this QR code with Google Authenticator:</p>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
 
-<img src="{{ qr }}" width="200">
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
 
-<br><br>
+        .box {
+            width: 400px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            text-align: center;
+        }
 
-<a href="/login">Go to Login</a>
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        img {
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            color: white;
+            background: #667eea;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            background: #5a67d8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Setup 2FA 🔐</h2>
+
+    <p>Scan this QR code with Google Authenticator</p>
+
+    <img src="{{ qr }}" width="200">
+
+    <br>
+
+    <a href="/login">Go to Login</a>
+
+</div>
+
+</body>
+</html>

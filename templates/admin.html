@@ -1,1 +1,146 @@
-<h1>Protected Page</h1>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            /* 🌈 نفس الخلفية الجميلة */
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .box {
+            width: 700px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .users { background: #007bff; color: white; }
+        .managers { background: #28a745; color: white; }
+        .back { background: #dc3545; color: white; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #f1f1f1;
+        }
+
+        #content {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Admin Panel 👑</h2>
+
+    <button class="users" onclick="loadUsers()">View Users 👤</button>
+    <button class="managers" onclick="loadManagers()">View Managers 📊</button>
+
+    <hr>
+
+    <div id="content"></div>
+
+    <br>
+
+    <button class="back" onclick="goBack()">Back</button>
+
+</div>
+
+<script>
+
+function getToken() {
+    return localStorage.getItem("token");
+}
+
+// 🔥 USERS
+function loadUsers() {
+    fetch("/admin?type=users", {
+        headers: {
+            "Authorization": "Bearer " + getToken()
+        }
+    })
+    .then(res => res.json())
+    .then(data => renderTable(data, "Users"));
+}
+
+// 🔥 MANAGERS
+function loadManagers() {
+    fetch("/admin?type=managers", {
+        headers: {
+            "Authorization": "Bearer " + getToken()
+        }
+    })
+    .then(res => res.json())
+    .then(data => renderTable(data, "Managers"));
+}
+
+// 🟢 TABLE RENDER
+function renderTable(data, title) {
+
+    let html = `<h3>${title} List</h3>`;
+
+    html += `
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+    `;
+
+    data.forEach(row => {
+        html += `
+        <tr>
+            <td>${row[0]}</td>
+            <td>${row[1]}</td>
+            <td>${row[2]}</td>
+        </tr>
+        `;
+    });
+
+    html += `</table>`;
+
+    document.getElementById("content").innerHTML = html;
+}
+
+// 🔙 BACK
+function goBack() {
+    window.location.href = "/dashboard";
+}
+
+</script>
+
+</body>
+</html>
