@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+
+    <h1>
+        Welcome 
+        {% if user.role == "admin" %}
+            Admin 👑
+        {% elif user.role == "manager" %}
+            Manager 📊
+        {% else %}
+            User 👤
+        {% endif %}
+    </h1>
+
+    <p>Email: {{ user.email }}</p>
+
+    <hr>
+
+   <form action="/logout">
+    <button type="submit">Logout</button>
+   </form>
+</body>
+</html>
